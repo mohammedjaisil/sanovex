@@ -56,3 +56,14 @@ if (register) {
     select.addEventListener('change', () => setSegment(select.value));
     search.addEventListener('input', apply);
 }
+
+/* ---------- Header dropdowns: Escape closes them (they open on hover and focus via CSS) ---------- */
+document.querySelectorAll('.nav-item').forEach((item) => {
+    item.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        item.toggleAttribute('data-closed', true);
+        item.querySelector('a').focus();
+    });
+    item.addEventListener('mouseleave', () => item.removeAttribute('data-closed'));
+    item.addEventListener('focusout', (e) => item.contains(e.relatedTarget) || item.removeAttribute('data-closed'));
+});

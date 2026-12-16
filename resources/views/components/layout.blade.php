@@ -31,7 +31,7 @@
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#36807a">
+    <meta name="theme-color" content="#123b63">
     <meta name="format-detection" content="telephone=no">
 
     @fonts
@@ -47,6 +47,7 @@
 </head>
 <body class="flex min-h-dvh flex-col">
     <a href="#main" class="skip-link">Skip to content</a>
+    @include('partials.header')
     <main id="main" class="flex-1">
         {{ $slot }}
     </main>

@@ -1,5 +1,5 @@
 <x-layout :seo="$seo">
-    <x-page-hero :seo="$seo" photo="market" kicker="Connecting healthcare. Expanding our reach." title="Building a strong pharmaceutical presence across India."
+    <x-page-hero :seo="$seo" variant="navy" title="Building a strong pharmaceutical presence across India."
         lede="Sanovex Biologicals aims to establish a strong and sustainable presence in the Indian pharmaceutical market." />
 
     <section class="section">
@@ -26,7 +26,7 @@
                     <li class="flex flex-col rounded-2xl bg-white border border-line p-6 {{ $span }}">
                         <h3 class="text-h3">{{ $title }}</h3>
                         <p class="mt-3 flex-1 text-ink-2">{{ $desc }}</p>
-                        <a href="{{ route('contact', ['type' => $type]) }}" class="text-link mt-4 self-start text-teal-deep">Start a conversation</a>
+                        <a href="{{ route('contact', ['type' => $type]) }}" class="text-link mt-4 self-start text-green">Start a conversation</a>
                     </li>
                 @endforeach
             </ul>

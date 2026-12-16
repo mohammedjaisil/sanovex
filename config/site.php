@@ -93,7 +93,7 @@ return [
         'cardiovascular-healthcare' => [
             'name' => 'Cardiovascular healthcare',
             'summary' => 'Pharmaceutical formulations supporting cardiovascular healthcare requirements.',
-            'hue' => '#0B6E6E',
+            'hue' => '#123B63',
             'brands' => [
                 ['name' => 'SANOSTAT', 'composition' => 'Atorvastatin 10 mg, 20 mg & 40 mg'],
                 ['name' => 'TELMIVEX 40', 'composition' => 'Telmisartan 40 mg'],
@@ -103,7 +103,7 @@ return [
         'nutritional-healthcare' => [
             'name' => 'Nutritional healthcare',
             'summary' => 'Products addressing nutritional supplementation and wellness requirements.',
-            'hue' => '#B07D12',
+            'hue' => '#20A68A',
             'brands' => [
                 ['name' => 'OSTEOVEX D3', 'composition' => 'Calcium 500 mg + Vitamin D₃ 1000 IU'],
                 ['name' => 'SANO VIT', 'composition' => 'Multivitamin, Multimineral + Zinc'],
@@ -113,7 +113,7 @@ return [
         'gastrointestinal-healthcare' => [
             'name' => 'Gastrointestinal healthcare',
             'summary' => 'Formulations addressing a range of gastrointestinal healthcare needs.',
-            'hue' => '#3E7A3A',
+            'hue' => '#0E7C86',
             'brands' => [
                 ['name' => 'PANTOVA', 'composition' => 'Pantoprazole 20 mg / 40 mg'],
                 ['name' => 'PANCRENOVA', 'composition' => 'Pancreatin 10,000 (Lipase, Amylase & Protease)'],
@@ -124,7 +124,7 @@ return [
         'diabetic-healthcare' => [
             'name' => 'Diabetic healthcare',
             'summary' => 'Pharmaceutical products supporting the management of diabetes-related healthcare requirements.',
-            'hue' => '#2F5DA8',
+            'hue' => '#2B6CB0',
             'brands' => [
                 ['name' => 'SANO GLIP', 'composition' => 'Sitagliptin 50 mg / 100 mg'],
                 ['name' => 'SANO DAPA', 'composition' => 'Dapagliflozin 10 mg'],
@@ -133,7 +133,7 @@ return [
         'pain-management' => [
             'name' => 'Pain management',
             'summary' => 'Products within the pain management, neuropathic care and anti-inflammatory therapeutic segment.',
-            'hue' => '#A23E48',
+            'hue' => '#0F6B59',
             'brands' => [
                 ['name' => 'CARTIVEX GDM', 'composition' => 'Glucosamine 750 mg + Diacerein 50 mg + Methyl Sulfonyl Methane (MSM) 250 mg'],
                 ['name' => 'ETOVEX TH', 'composition' => 'Etoricoxib 60 mg + Thiocolchicoside 4 mg'],
@@ -147,7 +147,7 @@ return [
         'anti-infective-therapy' => [
             'name' => 'Anti-infective therapy',
             'summary' => 'Pharmaceutical formulations across relevant anti-infective categories.',
-            'hue' => '#6B4FA0',
+            'hue' => '#4A6FA5',
             'brands' => [
                 ['name' => 'MERONEX', 'composition' => 'Meropenem'],
             ],
@@ -155,7 +155,7 @@ return [
         'general-healthcare' => [
             'name' => 'General healthcare',
             'summary' => 'A growing range of pharmaceutical products addressing diverse therapeutic requirements.',
-            'hue' => '#4A5A66',
+            'hue' => '#3B7C93',
             'brands' => [
                 ['name' => 'SANO MONT L', 'composition' => 'Levocetirizine 5 mg + Montelukast 10 mg'],
                 ['name' => 'DEFLAZEN', 'composition' => 'Deflazacort 6 mg / 8 mg'],

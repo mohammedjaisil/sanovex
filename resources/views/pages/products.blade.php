@@ -1,11 +1,11 @@
 <x-layout :seo="$seo">
-    <x-page-hero :seo="$seo" photo="products" kicker="Pharmaceutical products" title="Quality medicines. Thoughtfully developed."
+    <x-page-hero :seo="$seo" variant="plain" title="Quality medicines. Thoughtfully developed."
         lede="Our portfolio represents our commitment to delivering quality medicines across diverse therapeutic segments." />
 
-    <section id="brands" class="section" aria-labelledby="brands-heading">
+    <section id="brands" class="pt-6 pb-16 md:pb-20" aria-labelledby="brands-heading">
         <div class="wrap">
             <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-2">
-                <h2 id="brands-heading" class="text-h2">Our pharmaceutical brands</h2>
+                <h2 id="brands-heading" class="sr-only">Our pharmaceutical brands</h2>
                 <p class="text-ink-3" aria-live="polite" data-register-status>{{ count($brands) }} products shown</p>
             </div>
             <div class="mt-6 mb-8 grid gap-4">
@@ -35,7 +35,7 @@
 
             <div class="card text-center" data-register-empty hidden>
                 <p class="text-h3">No product matches that search.</p>
-                <p class="mt-2 text-ink-2">Try a molecule such as “pantoprazole”, or <a href="{{ route('contact', ['type' => 'product']) }}" class="text-teal-deep underline underline-offset-4">ask our team</a>.</p>
+                <p class="mt-2 text-ink-2">Try a molecule such as “pantoprazole”, or <a href="{{ route('contact', ['type' => 'product']) }}" class="text-green underline underline-offset-4">ask our team</a>.</p>
             </div>
 
             <p class="mt-8 max-w-3xl text-sm text-ink-3">Pack images are illustrative. Product descriptions, compositions, indications, pack sizes and other product information will be published in accordance with approved product information and applicable regulations.</p>
@@ -43,7 +43,7 @@
     </section>
 
     <x-cta title="Need product information?" text="For detailed product information, business enquiries and distribution opportunities, please contact our team.">
-        <a href="{{ route('contact', ['type' => 'quote']) }}" class="btn btn-primary">Get a quote</a>
-        <a href="{{ route('contact', ['type' => 'distributor']) }}" class="btn btn-light">Become a distributor</a>
+        <a href="{{ route('contact', ['type' => 'quote']) }}" class="btn btn-light">Get a quote</a>
+        <a href="{{ route('contact', ['type' => 'distributor']) }}" class="btn btn-on-dark">Become a distributor</a>
     </x-cta>
 </x-layout>

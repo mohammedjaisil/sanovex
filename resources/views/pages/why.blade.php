@@ -1,5 +1,5 @@
 <x-layout :seo="$seo">
-    <x-page-hero :seo="$seo" photo="why" position="50% 35%" kicker="Why choose Sanovex Biologicals?" title="The Sanovex advantage."
+    <x-page-hero :seo="$seo" variant="center" title="The Sanovex advantage."
         lede="Choosing a pharmaceutical company is about confidence, quality and long-term commitment." />
 
     <section class="section">

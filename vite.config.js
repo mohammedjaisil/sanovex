@@ -15,11 +15,6 @@ export default defineConfig({
                     weights: [400, 500, 600],
                     preload: [{ weight: 400 }, { weight: 600 }],
                 }),
-                bunny('Syne', {
-                    alias: 'heading',
-                    weights: [500],
-                    preload: [{ weight: 500 }],
-                }),
             ],
         }),
         tailwindcss(),

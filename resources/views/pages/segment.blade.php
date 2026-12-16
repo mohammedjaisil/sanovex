@@ -1,5 +1,13 @@
 <x-layout :seo="$seo">
-    <x-page-hero :seo="$seo" photo="segment" kicker="Therapeutic segment" :title="$segment['name']" :lede="$segment['summary']" />
+    <x-page-hero :seo="$seo" variant="tint" :title="$segment['name']" :lede="$segment['summary']">
+        <x-slot:aside>
+            <ul class="hidden justify-end gap-3 sm:flex" aria-hidden="true">
+                @foreach (array_slice($segment['brands'], 0, 3) as $b)
+                    <li class="w-1/3 max-w-48 rounded-2xl bg-white p-3"><img src="{{ \App\Support\Catalog::image($b['name']) }}" alt="" width="900" height="900"></li>
+                @endforeach
+            </ul>
+        </x-slot:aside>
+    </x-page-hero>
 
     <section class="section" aria-labelledby="segment-brands">
         <div class="wrap">
@@ -21,7 +29,7 @@
     </section>
 
     <x-cta title="Distribute {{ strtolower($segment['name']) }} brands" text="We invite distributors, stockists and institutional partners to associate with our growing range of medicine brands.">
-        <a href="{{ route('contact', ['type' => 'quote']) }}" class="btn btn-primary">Get a quote</a>
-        <a href="{{ route('contact', ['type' => 'distributor']) }}" class="btn btn-light">Become a distributor</a>
+        <a href="{{ route('contact', ['type' => 'quote']) }}" class="btn btn-light">Get a quote</a>
+        <a href="{{ route('contact', ['type' => 'distributor']) }}" class="btn btn-on-dark">Become a distributor</a>
     </x-cta>
 </x-layout>

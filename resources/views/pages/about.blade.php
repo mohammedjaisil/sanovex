@@ -1,11 +1,11 @@
 <x-layout :seo="$seo">
-    <x-page-hero :seo="$seo" photo="about" position="50% 45%" kicker="Who we are" title="Driven by experience. United by purpose. Committed to healthcare."
+    <x-page-hero :seo="$seo" variant="split" title="Driven by experience. United by purpose. Committed to healthcare."
         lede="Sanovex Biologicals is an emerging pharmaceutical company established with a vision to contribute to the healthcare industry through quality pharmaceutical formulations and trusted medicine brands." />
 
     <section class="section">
         <div class="wrap grid gap-12 lg:grid-cols-12">
-            <h2 class="text-h2 lg:col-span-5">More than a decade of pharmaceutical experience, now building our own brands.</h2>
-            <div class="copy lg:col-span-6 lg:col-start-7">
+            <div class="lg:col-span-6"><h2 class="text-h2">More than a decade of pharmaceutical experience, now building our own brands.</h2><div class="photo-pair mt-8"><img src="{{ asset('images/site/thumb/business.webp') }}" alt="" width="900" height="600" loading="lazy"><img src="{{ asset('images/site/about-2.webp') }}" alt="" width="900" height="506" loading="lazy"></div></div>
+            <div class="copy lg:col-span-5 lg:col-start-8">
                 <p>Our organisation brings together enthusiastic and experienced professionals with more than a decade of collective experience in pharmaceutical trade, medicine distribution and institutional supplies across India.</p>
                 <p>This experience has provided us with a deep understanding of pharmaceutical markets, therapeutic requirements, customer expectations and the importance of maintaining consistent quality standards.</p>
                 <p>Today, we are channelising this knowledge and experience towards building our own pharmaceutical brand portfolio and establishing Sanovex Biologicals as a recognised name in the industry.</p>
@@ -44,7 +44,7 @@
     <section class="section">
         <div class="wrap">
             <h2 class="text-h3">Our philosophy</h2>
-            <p class="font-display mt-4 max-w-3xl text-h2 text-forest">Quality is not an option. It is our responsibility.</p>
+            <p class="mt-4 max-w-3xl text-h2 font-semibold text-navy">Quality is not an option. It is our responsibility.</p>
             <div class="copy mt-10">
                 <p>We believe that every pharmaceutical product carries a responsibility towards healthcare and human well-being.</p>
                 <p>Our philosophy is built around delivering quality, maintaining trust, embracing continuous improvement and creating long-term value for everyone associated with our organisation.</p>
@@ -53,7 +53,7 @@
     </section>
 
     {{-- Values --}}
-    <section class="section on-dark bg-teal text-white" aria-labelledby="values-heading">
+    <section class="section on-dark bg-navy text-white" aria-labelledby="values-heading">
         <div class="wrap">
             <h2 id="values-heading" class="text-h2">Our core values</h2>
             <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -66,7 +66,7 @@
                     ['Growth', 'Pursuing sustainable growth while contributing to the advancement of healthcare.'],
                 ] as [$term, $desc])
                     <div class="rounded-2xl border border-white/40 p-6">
-                        <dt class="text-h3 font-semibold text-white">{{ $term }}</dt>
+                        <dt class="text-h3 text-white">{{ $term }}</dt>
                         <dd class="mt-3 text-white/95">{{ $desc }}</dd>
                     </div>
                 @endforeach

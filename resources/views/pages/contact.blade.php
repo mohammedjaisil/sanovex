@@ -1,9 +1,9 @@
 @php $c = config('site.contact'); @endphp
 <x-layout :seo="$seo">
-    <x-page-hero :seo="$seo" photo="contact" kicker="Let's connect" title="Your trusted partner in pharmaceutical business."
+    <x-page-hero :seo="$seo" variant="plain" title="Your trusted partner in pharmaceutical business."
         lede="Whether you are looking for product information, distribution opportunities, institutional partnerships or career opportunities, our team is ready to connect with you." />
 
-    <section class="section">
+    <section class="pt-9 pb-16 md:pt-12 md:pb-24">
         <div class="wrap grid gap-14 lg:grid-cols-12">
             {{-- Details --}}
             <aside class="lg:col-span-4" aria-label="Contact details">
@@ -22,7 +22,7 @@
                             <dt class="text-sm font-semibold text-ink-3">Office address</dt>
                             <dd class="mt-1 text-ink-2">
                                 <address class="not-italic">{{ $c['address']['street'] }},<br>{{ $c['address']['locality'] }},<br>{{ $c['address']['region'] }}, India {{ $c['address']['postal_code'] }}</address>
-                                <a href="{{ $c['maps_url'] }}" target="_blank" rel="noopener" class="mt-2 inline-block font-semibold text-teal underline decoration-teal/30 underline-offset-4 hover:decoration-teal">Open in Google Maps</a>
+                                <a href="{{ $c['maps_url'] }}" target="_blank" rel="noopener" class="mt-2 inline-block font-semibold text-green underline decoration-green/30 underline-offset-4 hover:decoration-green">Open in Google Maps</a>
                             </dd>
                         </div>
                         <div>
@@ -36,8 +36,8 @@
             {{-- Form --}}
             <div class="lg:col-span-7 lg:col-start-6" id="enquiry-form">
                 @if (session('enquiry_sent'))
-                    <div class="rounded-2xl bg-aqua p-8 md:p-10" role="status" tabindex="-1" autofocus>
-                        <svg class="text-teal" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor" fill-opacity=".14"/><path d="m12 20.5 5.5 5L28 15" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <div class="rounded-2xl bg-tint p-8 md:p-10" role="status" tabindex="-1" autofocus>
+                        <svg class="text-green" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor" fill-opacity=".14"/><path d="m12 20.5 5.5 5L28 15" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         <h2 class="mt-5 text-h3">Thank you, {{ session('enquiry_sent') }}. Your enquiry has been sent.</h2>
                         <p class="mt-3 text-ink-2">Our team will get back to you by email or phone. For anything urgent, call {{ $c['phone'] }}.</p>
                         <a href="{{ route('contact') }}" class="btn btn-outline mt-6">Send another enquiry</a>

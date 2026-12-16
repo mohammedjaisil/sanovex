@@ -8,5 +8,5 @@
     <h2>How we protect information</h2>
     <p>We take reasonable measures to protect information against unauthorised access, disclosure or misuse.</p>
     <h2>Contact</h2>
-    <p>For privacy-related enquiries, please contact us at <a href="mailto:{{ config('site.contact.email') }}" class="font-semibold text-teal underline underline-offset-4">{{ config('site.contact.email') }}</a>.</p>
+    <p>For privacy-related enquiries, please contact us at <a href="mailto:{{ config('site.contact.email') }}" class="font-semibold text-green underline underline-offset-4">{{ config('site.contact.email') }}</a>.</p>
 </x-legal>
