@@ -45,12 +45,14 @@ if (register) {
         empty.hidden = shown !== 0;
         status.textContent = `${shown} ${shown === 1 ? 'product' : 'products'} shown`;
     };
-    chips.forEach((chip) =>
-        chip.addEventListener('click', () => {
-            segment = chip.dataset.filter;
-            chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
-            apply();
-        }),
-    );
+    const select = document.querySelector('[data-filter-select]');
+    const setSegment = (value) => {
+        segment = value;
+        select.value = value;
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.filter === value)));
+        apply();
+    };
+    chips.forEach((chip) => chip.addEventListener('click', () => setSegment(chip.dataset.filter)));
+    select.addEventListener('change', () => setSegment(select.value));
     search.addEventListener('input', apply);
 }
