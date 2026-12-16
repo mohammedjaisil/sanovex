@@ -27,9 +27,12 @@ class ContactController extends Controller
         $type = array_key_exists($request->query('type'), config('site.enquiry_types')) ? $request->query('type') : null;
 
         $brand = $request->filled('brand') ? Catalog::find((string) $request->query('brand')) : null;
-        $presetMessage = $brand ? "I would like product information on {$brand['name']} ({$brand['composition']})." : null;
+        $quote = $type === 'quote';
+        $presetMessage = $brand
+            ? ($quote ? 'Please send me a quote for ' : 'I would like product information on ')."{$brand['name']} ({$brand['composition']}).".($quote ? "\nQuantity required: " : '')
+            : null;
 
-        return view('pages.contact', ['seo' => $seo, 'presetType' => $brand ? 'product' : $type, 'presetMessage' => $presetMessage]);
+        return view('pages.contact', ['seo' => $seo, 'presetType' => $quote ? 'quote' : ($brand ? 'product' : $type), 'presetMessage' => $presetMessage]);
     }
 
     public function store(StoreEnquiryRequest $request): RedirectResponse

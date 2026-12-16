@@ -31,7 +31,7 @@
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
-    <meta name="theme-color" content="#f7f9f9">
+    <meta name="theme-color" content="#36807a">
     <meta name="format-detection" content="telephone=no">
 
     @fonts
@@ -45,11 +45,8 @@
      "prefetch":[{"where":{"href_matches":"/contact"},"eagerness":"moderate"}]}
     </script>
 </head>
-<body class="min-h-dvh flex flex-col {{ request()->routeIs('home') ? 'is-home' : '' }}">
+<body class="flex min-h-dvh flex-col">
     <a href="#main" class="skip-link">Skip to content</a>
-
-    @include('partials.header')
-
     <main id="main" class="flex-1">
         {{ $slot }}
     </main>

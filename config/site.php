@@ -66,6 +66,7 @@ return [
     ],
 
     'enquiry_types' => [
+        'quote' => 'Get a quote',
         'product' => 'Product information',
         'distributor' => 'Distributor / stockist enquiry',
         'institutional' => 'Institutional business',

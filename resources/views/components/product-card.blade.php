@@ -1,22 +1,11 @@
-@props(['brand', 'index' => 0])
+@props(['brand'])
 @php($slug = \App\Support\Catalog::anchor($brand['name']))
-<li id="{{ $slug }}" class="product-card" data-brand="{{ strtolower($brand['name'].' '.$brand['composition'].' '.$brand['segment_name']) }}"
-    data-segment="{{ $brand['segment'] }}" data-reveal style="--hue: {{ $brand['hue'] }}; view-transition-name: card-{{ $slug }}">
-    <div class="product-card__stage">
-        <x-pack :brand="$brand" :hue="$brand['hue']" />
-    </div>
+<li id="{{ $slug }}" class="product-card" data-brand="{{ strtolower($brand['name'].' '.$brand['composition'].' '.$brand['segment_name']) }}" data-segment="{{ $brand['segment'] }}">
+    <div class="product-card__stage"><x-pack :brand="$brand" /></div>
     <div class="product-card__body">
-        <a href="{{ route('segment', $brand['segment']) }}" class="product-card__seg"><span class="chip-dot" aria-hidden="true"></span>{{ $brand['segment_name'] }}</a>
-        <h3 class="product-card__name">{{ $brand['name'] }}</h3>
-        <p class="product-card__comp">{{ $brand['composition'] }}</p>
-        <div class="product-card__actions">
-            <button type="button" class="product-card__view" data-quickview
-                    data-name="{{ $brand['name'] }}" data-composition="{{ $brand['composition'] }}"
-                    data-segment-name="{{ $brand['segment_name'] }}" data-segment-url="{{ route('segment', $brand['segment']) }}"
-                    data-enquire-url="{{ route('contact', ['type' => 'product', 'brand' => $slug]) }}">
-                Quick view<span class="sr-only"> of {{ $brand['name'] }}</span>
-            </button>
-            <a href="{{ route('contact', ['type' => 'product', 'brand' => $slug]) }}" class="product-card__enquire">Enquire<span class="sr-only"> about {{ $brand['name'] }}</span></a>
-        </div>
+        <p class="text-[0.8rem] leading-snug text-ink-3 sm:text-sm">{{ $brand['segment_name'] }}</p>
+        <h3 class="mt-1 font-semibold sm:text-lg">{{ $brand['name'] }}</h3>
+        <p class="mt-1 mb-4 flex-1 text-[0.8rem] leading-snug text-ink-2 sm:text-sm">{{ $brand['composition'] }}</p>
+        <a href="{{ route('contact', ['type' => 'quote', 'brand' => $slug]) }}#enquiry-form" class="btn btn-primary w-full"><x-icon name="quote" :size="18" />Get a quote<span class="sr-only"> for {{ $brand['name'] }}</span></a>
     </div>
 </li>

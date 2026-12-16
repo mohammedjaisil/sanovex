@@ -10,15 +10,15 @@ export default defineConfig({
             refresh: true,
             // Self-hosted at build time: no third-party font requests, metric-matched fallbacks to avoid layout shift.
             fonts: [
-                bunny('Hanken Grotesk', {
+                bunny('Inter', {
                     alias: 'text',
                     weights: [400, 500, 600],
                     preload: [{ weight: 400 }, { weight: 600 }],
                 }),
-                bunny('Newsreader', {
-                    alias: 'display-serif',
-                    weights: [400, 500],
-                    preload: [{ weight: 400 }],
+                bunny('Syne', {
+                    alias: 'heading',
+                    weights: [500],
+                    preload: [{ weight: 500 }],
                 }),
             ],
         }),

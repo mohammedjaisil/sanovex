@@ -1,6 +1,6 @@
 # Sanovex Biologicals — website
 
-Laravel 13 · Tailwind CSS 4 · Vite 8 · Lenis smooth scroll. No jQuery, no UI framework: about 7 KB of gzipped JS and 9 KB of gzipped CSS.
+Laravel 13 · Tailwind CSS 4 · Vite 8. No jQuery, no UI framework and no animations. See DESIGN.md.
 
 ## Run locally
 
@@ -25,7 +25,7 @@ Tests: `php artisan test` checks every page for title, description, canonical, O
 | Page titles & meta descriptions | `app/Http/Controllers/PageController.php` |
 | Colours, type scale, components | `resources/css/app.css` (`@theme` block at the top) |
 
-**Product images:** every brand shows a generated 3D pack in its segment colour. To use a real photo, save it as `public/images/products/{brand-slug}.webp` (or `.png`/`.jpg`), for example `sanostat.webp` or `sano-gaba-nt.png`. Square images around 800×800 px with a transparent background work best. The photo replaces the drawn pack automatically on the products page, the segment pages and the quick view. No code change is needed.
+**Product images:** each brand shows an illustrative pack render from `public/images/packs`. To use a real photo, save it as `public/images/products/{brand-slug}.webp` (or `.png`/`.jpg`), for example `sanostat.webp`. Square, about 900×900 px, transparent background. It replaces the render automatically. **A new brand needs an image in one of these two folders.**
 
 Contact-form enquiries are saved in the `enquiries` table and emailed to `ENQUIRY_RECIPIENT`.
 
@@ -68,8 +68,7 @@ Re-run `php artisan optimize` after any change to `config/site.php` or `.env`.
 - Fonts are self-hosted at build time and preloaded, with metric-matched fallbacks, so there is no layout shift from font loading.
 - There are no third-party requests at all.
 - Speculation rules prerender internal pages on hover, so navigation is near-instant in Chromium browsers.
-- Native cross-document view transitions give smooth page changes with no JS router.
-- The hero visual is pure CSS (no image to download), and motion respects `prefers-reduced-motion`.
+- Photos are WebP with smaller versions for phones.
 
 **After launch**
 1. Verify the domain in **Google Search Console** and **Bing Webmaster Tools**, then submit `https://sanovexbio.com/sitemap.xml`.

@@ -1,22 +1,22 @@
 @php $c = config('site.contact'); @endphp
 <x-layout :seo="$seo">
-    <x-page-hero :seo="$seo" photo="contact" icon="handshake" kicker="Let's connect" title="Your trusted partner in pharmaceutical business."
+    <x-page-hero :seo="$seo" photo="contact" kicker="Let's connect" title="Your trusted partner in pharmaceutical business."
         lede="Whether you are looking for product information, distribution opportunities, institutional partnerships or career opportunities, our team is ready to connect with you." />
 
     <section class="section">
         <div class="wrap grid gap-14 lg:grid-cols-12">
             {{-- Details --}}
             <aside class="lg:col-span-4" aria-label="Contact details">
-                <div class="lg:sticky lg:top-28">
-                    <h2 class="text-xl tracking-tight">Sanovex Biologicals</h2>
+                <div class="">
+                    <h2 class="text-h3">Sanovex Biologicals</h2>
                     <dl class="mt-8 grid gap-7">
                         <div>
                             <dt class="text-sm font-semibold text-ink-3">Enquiries</dt>
-                            <dd class="mt-1 text-lg"><a href="mailto:{{ $c['email'] }}" class="font-semibold hover:text-teal">{{ $c['email'] }}</a></dd>
+                            <dd class="mt-1 text-lg"><a href="mailto:{{ $c['email'] }}" class="font-medium break-words hover:underline">{{ $c['email'] }}</a></dd>
                         </div>
                         <div>
                             <dt class="text-sm font-semibold text-ink-3">Phone</dt>
-                            <dd class="mt-1 text-lg"><a href="tel:{{ $c['phone_raw'] }}" class="font-semibold hover:text-teal">{{ $c['phone'] }}</a></dd>
+                            <dd class="mt-1 text-lg"><a href="tel:{{ $c['phone_raw'] }}" class="font-medium break-words hover:underline">{{ $c['phone'] }}</a></dd>
                         </div>
                         <div>
                             <dt class="text-sm font-semibold text-ink-3">Office address</dt>
@@ -36,20 +36,20 @@
             {{-- Form --}}
             <div class="lg:col-span-7 lg:col-start-6" id="enquiry-form">
                 @if (session('enquiry_sent'))
-                    <div class="rounded bg-mint p-8 md:p-10" role="status" tabindex="-1" autofocus>
+                    <div class="rounded-2xl bg-aqua p-8 md:p-10" role="status" tabindex="-1" autofocus>
                         <svg class="text-teal" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor" fill-opacity=".14"/><path d="m12 20.5 5.5 5L28 15" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         <h2 class="mt-5 text-h3">Thank you, {{ session('enquiry_sent') }}. Your enquiry has been sent.</h2>
                         <p class="mt-3 text-ink-2">Our team will get back to you by email or phone. For anything urgent, call {{ $c['phone'] }}.</p>
-                        <a href="{{ route('contact') }}" class="btn btn-ghost mt-6">Send another enquiry</a>
+                        <a href="{{ route('contact') }}" class="btn btn-outline mt-6">Send another enquiry</a>
                     </div>
                 @else
-                    <form method="POST" action="{{ route('contact.store') }}" class="rounded bg-white p-6 ring-1 ring-ink/10 sm:p-10" novalidate>
+                    <form method="POST" action="{{ route('contact.store') }}" class="rounded-2xl bg-white p-6 border border-line sm:p-10" novalidate>
                         @csrf
                         <h2 class="text-h3">Send us an enquiry</h2>
                         <p class="mt-2 text-ink-3">Fields marked optional can be left blank.</p>
 
                         @if ($errors->any())
-                            <div class="mt-6 rounded bg-[#fdecea] p-4 text-[#8c1d18]" role="alert">
+                            <div class="mt-6 rounded-2xl bg-[#fdecea] p-4 text-[#8c1d18]" role="alert">
                                 <p class="font-semibold">Check {{ $errors->count() === 1 ? 'the highlighted field' : 'the '.$errors->count().' highlighted fields' }} and send again.</p>
                             </div>
                         @endif

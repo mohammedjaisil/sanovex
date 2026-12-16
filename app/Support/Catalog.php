@@ -49,10 +49,10 @@ class Catalog
     }
 
     /**
-     * Real product photo, if one has been added at public/images/products/{brand-slug}.{webp|png|jpg}.
-     * Without one, views render the generated 3D carton instead.
+     * Product picture: a real photo at public/images/products/{brand-slug}.{webp|png|jpg} if one has been added,
+     * otherwise the illustrative render in public/images/packs.
      */
-    public static function image(string $brand): ?string
+    public static function image(string $brand): string
     {
         static $cache = [];
 
@@ -64,7 +64,7 @@ class Catalog
                 }
             }
 
-            return false;
-        })() ?: null;
+            return asset('images/packs/'.self::anchor($brand).'.webp');
+        })();
     }
 }
