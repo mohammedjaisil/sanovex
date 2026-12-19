@@ -2,7 +2,7 @@
 
 Corporate pharmaceutical design built on the client's logo and reference sites: Lividus (contact bar, rounded hero, overlapping photos, tinted panels), Cipla (fact cards, photo tiles, careers band) and Lupin (full-width colour sections).
 
-**Rules from the client:** no animations, no decorative fonts, no shop features. Every product button is "Get a quote".
+**Rules from the client:** no decorative fonts, no shop features. Motion is allowed (client request, Dec 2026): logo intro once per session, hero slider, scroll fades and Lenis smooth scrolling. Every product button is "Get a quote".
 
 | Token | Value | Role |
 |---|---|---|
@@ -22,9 +22,11 @@ Corporate pharmaceutical design built on the client's logo and reference sites: 
 
 | File | Source |
 |---|---|
-| home-hero, about, about-2, quality, careers, why | Pexels 8863043, 13119976, 11589208, 3735747, 4308091, 4266938 |
-| area/ cardiovascular, nutritional, gastrointestinal, diabetic | Pexels 14558560, 3873135, 7298905, 16984200 |
-| area/ pain, anti-infective, general | Pexels 8763984, 8413428, 7578806 |
+| about, careers | Pexels 13119976, 4308091 |
+| home-hero, why, quality, about-2, lab | Unsplash photo-1581093588401, photo-1631815588090, photo-1579165466741, photo-1607619056574, photo-1579154204601 |
+| area/ cardiovascular, nutritional, gastrointestinal, diabetic | Unsplash photo-1530026405186, photo-1512621776951, photo-1584362917165, photo-1593491205049 |
+| area/ pain, anti-infective, general | Unsplash photo-1544367567, photo-1583324113626, photo-1612349317150 |
+| videos/lab.mp4 | Pexels video 8381445 |
 | market, business, contact, products, segment | Unsplash photo-1586528116311, photo-1551836022, photo-1576602976047, photo-1631549916768, photo-1471864190281 |
 
 ## Page openings

@@ -20,7 +20,7 @@ class ContactController extends Controller
     {
         $seo = Seo::make(
             'Contact us',
-            'Contact Sanovex Biologicals in Indiranagar, Bengaluru for product information, distributor and stockist enquiries, institutional business, partnerships and careers.',
+            'Contact Sanovex Biologicals in Indiranagar, Bengaluru for product information, distributor and stockist enquiries, quotes, institutional supply and careers.',
             'contact'
         )->breadcrumbs([['Contact us', 'contact']]);
 

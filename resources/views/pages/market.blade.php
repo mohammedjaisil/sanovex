@@ -33,5 +33,5 @@
         </div>
     </section>
 
-    <x-cta />
+    <x-cta title="Looking for Sanovex medicines in your area?" text="Contact us about distribution and supply in your region." />
 </x-layout>

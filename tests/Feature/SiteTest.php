@@ -14,7 +14,7 @@ class SiteTest extends TestCase
     public static function pages(): array
     {
         return array_map(fn ($p) => [$p], [
-            '/', '/about', '/products', '/quality', '/market-presence', '/why-sanovex',
+            '/', '/about', '/products', '/quality', '/market-presence',
             '/business-opportunities', '/careers', '/contact', '/privacy-policy', '/disclaimer', '/terms',
             '/products/cardiovascular-healthcare', '/products/pain-management',
         ]);
@@ -46,7 +46,7 @@ class SiteTest extends TestCase
     {
         $xml = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8')->getContent();
         $this->assertNotFalse(simplexml_load_string($xml));
-        $this->assertSame(12 + count(config('site.segments')), substr_count($xml, '<loc>'));
+        $this->assertSame(11 + count(config('site.segments')), substr_count($xml, '<loc>'));
     }
 
     public function test_robots_blocks_crawlers_outside_production(): void

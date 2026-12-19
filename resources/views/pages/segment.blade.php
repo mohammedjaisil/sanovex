@@ -28,7 +28,7 @@
         </div>
     </section>
 
-    <x-cta title="Distribute {{ strtolower($segment['name']) }} brands" text="We invite distributors, stockists and institutional partners to associate with our growing range of medicine brands.">
+    <x-cta title="Distribute {{ strtolower($segment['name']) }} brands" text="We welcome distributors, stockists, pharmacies and hospitals to stock our medicines.">
         <a href="{{ route('contact', ['type' => 'quote']) }}" class="btn btn-light">Get a quote</a>
         <a href="{{ route('contact', ['type' => 'distributor']) }}" class="btn btn-on-dark">Become a distributor</a>
     </x-cta>

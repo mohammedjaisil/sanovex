@@ -6,7 +6,7 @@
         <div class="wrap grid gap-12 lg:grid-cols-12">
             <div class="lg:col-span-6"><h2 class="text-h2">More than a decade of pharmaceutical experience, now building our own brands.</h2><div class="photo-pair mt-8"><img src="{{ asset('images/site/thumb/business.webp') }}" alt="" width="900" height="600" loading="lazy"><img src="{{ asset('images/site/about-2.webp') }}" alt="" width="900" height="506" loading="lazy"></div></div>
             <div class="copy lg:col-span-5 lg:col-start-8">
-                <p>Our organisation brings together enthusiastic and experienced professionals with more than a decade of collective experience in pharmaceutical trade, medicine distribution and institutional supplies across India.</p>
+                <p>Our organisation brings together enthusiastic and experienced professionals with years of hands-on experience in pharmaceutical trade, medicine distribution and institutional supplies across India.</p>
                 <p>This experience has provided us with a deep understanding of pharmaceutical markets, therapeutic requirements, customer expectations and the importance of maintaining consistent quality standards.</p>
                 <p>Today, we are channelising this knowledge and experience towards building our own pharmaceutical brand portfolio and establishing Sanovex Biologicals as a recognised name in the industry.</p>
                 <p>We believe that a successful pharmaceutical company is built on more than products. It requires scientific understanding, quality consciousness, professional integrity, market knowledge and a long-term commitment to healthcare.</p>
@@ -74,5 +74,5 @@
         </div>
     </section>
 
-    <x-cta />
+    <x-cta title="Want to know more about Sanovex?" text="Talk to our team in Bengaluru about our medicines, supply or careers." />
 </x-layout>

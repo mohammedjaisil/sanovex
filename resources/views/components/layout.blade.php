@@ -46,6 +46,7 @@
     </script>
 </head>
 <body class="flex min-h-dvh flex-col">
+    <x-intro />
     <a href="#main" class="skip-link">Skip to content</a>
     @include('partials.header')
     <main id="main" class="flex-1">

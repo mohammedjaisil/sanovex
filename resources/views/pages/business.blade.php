@@ -6,7 +6,7 @@
             <div class="grid gap-5 lg:grid-cols-3">
                 @foreach ([
                     ['For distributors & stockists', 'We invite pharmaceutical distributors and stockists to associate with our growing range of medicine brands.', 'distributor', 'Enquire about distribution'],
-                    ['For institutional partners', 'We welcome enquiries from hospitals, healthcare institutions and other organisations seeking pharmaceutical business partnerships.', 'institutional', 'Make an institutional enquiry'],
+                    ['For institutional partners', 'Hospitals and healthcare institutions can order our medicines directly for their patients.', 'institutional', 'Make an institutional enquiry'],
                     ['For business associates', 'We are open to exploring strategic business opportunities that support mutual growth and strengthen our presence in the pharmaceutical industry.', 'partnership', 'Propose a partnership'],
                 ] as [$title, $desc, $type, $cta])
                     <article class="flex flex-col rounded-2xl p-8 md:p-10 border border-line bg-white">

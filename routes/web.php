@@ -12,7 +12,6 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/products/{slug}', 'segment')->name('segment')->where('slug', '[a-z0-9\-]+');
     Route::get('/quality', 'quality')->name('quality');
     Route::get('/market-presence', 'market')->name('market');
-    Route::get('/why-sanovex', 'why')->name('why');
     Route::get('/business-opportunities', 'business')->name('business');
     Route::get('/careers', 'careers')->name('careers');
     Route::get('/privacy-policy', 'privacy')->name('privacy');
@@ -31,3 +30,4 @@ Route::permanentRedirect('/about-us', '/about');
 Route::permanentRedirect('/contact-us', '/contact');
 Route::permanentRedirect('/quality-assurance', '/quality');
 Route::permanentRedirect('/our-products', '/products');
+Route::permanentRedirect('/why-sanovex', '/about');

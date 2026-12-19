@@ -45,5 +45,5 @@
         </div>
     </section>
 
-    <x-cta />
+    <x-cta title="Questions about our quality standards?" text="Our team can share information on any of our brands." />
 </x-layout>

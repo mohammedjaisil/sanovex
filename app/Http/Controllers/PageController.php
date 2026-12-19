@@ -79,17 +79,6 @@ class PageController extends Controller
         return view('pages.market', compact('seo'));
     }
 
-    public function why(): View
-    {
-        $seo = Seo::make(
-            'Why choose Sanovex',
-            'The Sanovex advantage: experienced leadership, a quality-focused approach, a growing brand portfolio, market understanding, professional integrity and a long-term vision.',
-            'why-sanovex'
-        )->breadcrumbs([['Why Sanovex', 'why-sanovex']]);
-
-        return view('pages.why', compact('seo'));
-    }
-
     public function business(): View
     {
         $seo = Seo::make(

@@ -1,4 +1,4 @@
-@props(['title' => "Let's build a healthier tomorrow together.", 'text' => 'Product information, distribution, institutional partnerships or careers: our team is ready to talk.'])
+@props(['title' => "Let's build a healthier tomorrow together.", 'text' => 'Product information, quotes, distribution or careers: our team is ready to talk.'])
 <section class="panel on-dark my-3 bg-green text-white">
     <div class="wrap flex flex-col gap-7 py-10 md:py-14 lg:flex-row lg:items-center lg:justify-between">
         <div class="max-w-2xl">

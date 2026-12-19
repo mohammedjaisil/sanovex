@@ -1,7 +1,7 @@
 @php $c = config('site.contact'); @endphp
 <x-layout :seo="$seo">
-    <x-page-hero :seo="$seo" variant="plain" title="Your trusted partner in pharmaceutical business."
-        lede="Whether you are looking for product information, distribution opportunities, institutional partnerships or career opportunities, our team is ready to connect with you." />
+    <x-page-hero :seo="$seo" variant="plain" title="We are here to help."
+        lede="Questions about our medicines, a quote for any of our brands, distribution and supply, or careers: the Sanovex Biologicals team in Bengaluru is ready to assist you." />
 
     <section class="pt-9 pb-16 md:pt-12 md:pb-24">
         <div class="wrap grid gap-14 lg:grid-cols-12">

@@ -59,7 +59,6 @@ return [
         ['route' => 'products', 'label' => 'Products'],
         ['route' => 'quality', 'label' => 'Quality assurance'],
         ['route' => 'market', 'label' => 'Market presence'],
-        ['route' => 'why', 'label' => 'Why Sanovex'],
         ['route' => 'business', 'label' => 'Business opportunities'],
         ['route' => 'careers', 'label' => 'Careers'],
         ['route' => 'contact', 'label' => 'Contact us'],

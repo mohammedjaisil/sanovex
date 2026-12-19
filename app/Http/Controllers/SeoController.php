@@ -18,7 +18,6 @@ class SeoController extends Controller
             ['products', '0.9', 'weekly'],
             ['quality', '0.7', 'monthly'],
             ['market-presence', '0.6', 'monthly'],
-            ['why-sanovex', '0.6', 'monthly'],
             ['business-opportunities', '0.8', 'monthly'],
             ['careers', '0.7', 'weekly'],
             ['contact', '0.8', 'yearly'],
