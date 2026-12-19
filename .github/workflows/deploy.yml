@@ -1,0 +1,90 @@
+# Deploys to Hostinger on every push to main (or by hand from the Actions tab).
+# Needs these repository secrets: SSH_HOST, SSH_PORT, SSH_USER, SSH_KEY.
+# The server copy lives in ~/sanovex; its public folder is linked as the site's public_html.
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      APP_DIR: sanovex
+      # The server's default command-line PHP is 8.0; Laravel 13 needs 8.3.
+      REMOTE_PATH: /opt/alt/php83/usr/bin:$PATH
+    steps:
+      - name: Check the deploy secrets are set
+        run: |
+          missing=""
+          [ -n "${{ secrets.SSH_HOST }}" ] || missing="$missing SSH_HOST"
+          [ -n "${{ secrets.SSH_PORT }}" ] || missing="$missing SSH_PORT"
+          [ -n "${{ secrets.SSH_USER }}" ] || missing="$missing SSH_USER"
+          [ -n "${{ secrets.SSH_KEY }}" ] || missing="$missing SSH_KEY"
+          if [ -n "$missing" ]; then
+            echo "::error::Add these repository secrets (Settings > Secrets and variables > Actions):$missing"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build CSS and JS
+        run: |
+          npm ci
+          npm run build
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+          {
+            echo "Host server"
+            echo "  HostName ${{ secrets.SSH_HOST }}"
+            echo "  Port ${{ secrets.SSH_PORT }}"
+            echo "  User ${{ secrets.SSH_USER }}"
+            echo "  IdentityFile ~/.ssh/deploy_key"
+          } >> ~/.ssh/config
+
+      - name: Update code and packages
+        run: |
+          ssh server "set -e
+            export PATH=$REMOTE_PATH
+            cd ~/$APP_DIR
+            php artisan down --retry=15 || true
+            git fetch origin main
+            git reset --hard origin/main
+            composer install --no-dev --optimize-autoloader --no-interaction
+            php artisan migrate --force"
+
+      - name: Upload built CSS and JS
+        run: |
+          tar -C public -czf - build | ssh server "set -e
+            cd ~/$APP_DIR/public
+            rm -rf build.new && mkdir build.new
+            tar -xzf - -C build.new
+            rm -rf build && mv build.new/build build && rmdir build.new"
+
+      - name: Cache and go live
+        run: |
+          ssh server "set -e
+            export PATH=$REMOTE_PATH
+            cd ~/$APP_DIR
+            php artisan optimize
+            php artisan up"
+
+      - name: Bring the site back up if a step failed
+        if: failure()
+        run: ssh server "export PATH=$REMOTE_PATH; cd ~/$APP_DIR && php artisan up" || true
