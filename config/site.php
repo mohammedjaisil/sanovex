@@ -25,8 +25,6 @@ return [
     'contact' => [
         'email' => 'info@sanovexbio.com',
         'careers_email' => 'careers@sanovexbio.com',
-        'phone' => '+91 94472 39723',
-        'phone_raw' => '+919447239723',
         'hours' => '9:30 AM to 5:30 PM',
         'hours_spec' => ['days' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], 'opens' => '09:30', 'closes' => '17:30'],
         'address' => [

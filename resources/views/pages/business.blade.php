@@ -22,6 +22,6 @@
 
     <x-cta title="Interested in partnering with us?" text="Connect with our business development team.">
         <a href="{{ route('contact', ['type' => 'partnership']) }}" class="btn btn-light">Contact business development</a>
-        <a href="tel:{{ config('site.contact.phone_raw') }}" class="btn btn-on-dark">Call {{ config('site.contact.phone') }}</a>
+        <a href="mailto:{{ config('site.contact.email') }}" class="btn btn-on-dark">Email {{ config('site.contact.email') }}</a>
     </x-cta>
 </x-layout>

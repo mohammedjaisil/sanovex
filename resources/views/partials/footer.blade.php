@@ -21,7 +21,6 @@
                 <h2 class="text-base tracking-normal">Contact</h2>
                 <address class="mt-3 grid gap-1 text-[0.95rem] text-white/85 not-italic">
                     <span class="py-1">{{ $c['address']['street'] }}, {{ $c['address']['locality'] }}, {{ $c['address']['region'] }} {{ $c['address']['postal_code'] }}, India</span>
-                    <a href="tel:{{ $c['phone_raw'] }}" class="py-1 hover:text-white hover:underline">{{ $c['phone'] }}</a>
                     <a href="mailto:{{ $c['email'] }}" class="py-1 hover:text-white hover:underline">{{ $c['email'] }}</a>
                 </address>
             </div>

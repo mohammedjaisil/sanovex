@@ -13,7 +13,7 @@
 @endphp
 <div class="on-dark hidden bg-navy text-sm text-white md:block">
     <div class="wrap flex min-h-10 items-center gap-6">
-        <a href="tel:{{ $c['phone_raw'] }}" class="hover:underline">{{ $c['phone'] }}</a><a href="mailto:{{ $c['email'] }}" class="hover:underline">{{ $c['email'] }}</a>
+        <a href="mailto:{{ $c['email'] }}" class="hover:underline">{{ $c['email'] }}</a>
     </div>
 </div>
 <header class="site-header">
@@ -81,10 +81,6 @@
         <div class="border-t border-line bg-mist p-5">
             <a href="{{ route('contact', ['type' => 'quote']) }}#enquiry-form" class="btn btn-primary w-full">Get a quote</a>
             <div class="mt-4 grid gap-2 text-sm">
-                <a href="tel:{{ $c['phone_raw'] }}" class="flex items-center gap-3 rounded-xl bg-white p-3 font-medium text-navy">
-                    <span class="grid size-9 place-items-center rounded-full bg-tint text-green"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></span>
-                    {{ $c['phone'] }}
-                </a>
                 <a href="mailto:{{ $c['email'] }}" class="flex items-center gap-3 rounded-xl bg-white p-3 font-medium text-navy">
                     <span class="grid size-9 place-items-center rounded-full bg-tint text-green"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="m3.5 6.5 8.5 6 8.5-6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></svg></span>
                     <span class="break-all">{{ $c['email'] }}</span>

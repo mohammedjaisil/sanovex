@@ -90,7 +90,6 @@ class Seo
             'slogan' => config('site.tagline'),
             'description' => config('site.summary'),
             'email' => $c['email'],
-            'telephone' => $c['phone_raw'],
             'address' => [
                 '@type' => 'PostalAddress',
                 'streetAddress' => $a['street'].', '.$a['locality'],
@@ -104,7 +103,6 @@ class Seo
                 '@type' => 'ContactPoint',
                 'contactType' => 'customer service',
                 'email' => $c['email'],
-                'telephone' => $c['phone_raw'],
                 'areaServed' => 'IN',
                 'availableLanguage' => ['English'],
                 'hoursAvailable' => [

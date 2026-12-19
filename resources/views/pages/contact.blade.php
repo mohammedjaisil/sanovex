@@ -15,10 +15,6 @@
                             <dd class="mt-1 text-lg"><a href="mailto:{{ $c['email'] }}" class="font-medium break-words hover:underline">{{ $c['email'] }}</a></dd>
                         </div>
                         <div>
-                            <dt class="text-sm font-semibold text-ink-3">Phone</dt>
-                            <dd class="mt-1 text-lg"><a href="tel:{{ $c['phone_raw'] }}" class="font-medium break-words hover:underline">{{ $c['phone'] }}</a></dd>
-                        </div>
-                        <div>
                             <dt class="text-sm font-semibold text-ink-3">Office address</dt>
                             <dd class="mt-1 text-ink-2">
                                 <address class="not-italic">{{ $c['address']['street'] }},<br>{{ $c['address']['locality'] }},<br>{{ $c['address']['region'] }}, India {{ $c['address']['postal_code'] }}</address>
@@ -39,7 +35,7 @@
                     <div class="rounded-2xl bg-tint p-8 md:p-10" role="status" tabindex="-1" autofocus>
                         <svg class="text-green" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="currentColor" fill-opacity=".14"/><path d="m12 20.5 5.5 5L28 15" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         <h2 class="mt-5 text-h3">Thank you, {{ session('enquiry_sent') }}. Your enquiry has been sent.</h2>
-                        <p class="mt-3 text-ink-2">Our team will get back to you by email or phone. For anything urgent, call {{ $c['phone'] }}.</p>
+                        <p class="mt-3 text-ink-2">Our team will get back to you by email or phone. For anything urgent, email {{ $c['email'] }}.</p>
                         <a href="{{ route('contact') }}" class="btn btn-outline mt-6">Send another enquiry</a>
                     </div>
                 @else
