@@ -24,9 +24,13 @@ class ContactController extends Controller
             'contact'
         )->breadcrumbs([['Contact us', 'contact']]);
 
-        $type = array_key_exists($request->query('type'), config('site.enquiry_types')) ? $request->query('type') : null;
+        // Query values can be arrays (?type[]=x); accept only plain strings.
+        $typeParam = is_string($request->query('type')) ? $request->query('type') : '';
+        $brandParam = is_string($request->query('brand')) ? $request->query('brand') : '';
 
-        $brand = $request->filled('brand') ? Catalog::find((string) $request->query('brand')) : null;
+        $type = array_key_exists($typeParam, config('site.enquiry_types')) ? $typeParam : null;
+
+        $brand = $brandParam !== '' ? Catalog::find($brandParam) : null;
         $quote = $type === 'quote';
         $presetMessage = $brand
             ? ($quote ? 'Please send me a quote for ' : 'I would like product information on ')."{$brand['name']} ({$brand['composition']}).".($quote ? "\nQuantity required: " : '')

@@ -87,6 +87,7 @@ class SiteTest extends TestCase
         $this->get('/contact?type=product&brand=sanostat')->assertOk()
             ->assertSee('I would like product information on SANOSTAT', false)
             ->assertSee('<option value="product" selected>', false);
+        $this->get('/contact?type[]=x&brand[]=y')->assertOk();
         $this->get('/contact?brand=not-a-brand')->assertOk()->assertDontSee('I would like product information');
     }
 

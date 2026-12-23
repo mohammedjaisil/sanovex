@@ -20,7 +20,7 @@ Route::controller(PageController::class)->group(function () {
 });
 
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
-Route::post('/contact', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:5,10');
+Route::post('/contact', [ContactController::class, 'store'])->name('contact.store')->middleware('throttle:enquiries');
 
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
