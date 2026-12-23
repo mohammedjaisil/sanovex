@@ -49,7 +49,13 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+          # The server sometimes drops the first connection: retry before giving up.
+          for i in 1 2 3 4 5; do
+            ssh-keyscan -T 15 -p "${{ secrets.SSH_PORT }}" "${{ secrets.SSH_HOST }}" > /tmp/hostkeys 2>/dev/null && [ -s /tmp/hostkeys ] && break
+            echo "ssh-keyscan attempt $i failed, retrying in 10s"; sleep 10
+          done
+          [ -s /tmp/hostkeys ] || { echo "::error::Could not reach the server over SSH. Check SSH is enabled in hPanel and SSH_HOST / SSH_PORT are right."; exit 1; }
+          cat /tmp/hostkeys >> ~/.ssh/known_hosts
           {
             echo "Host server"
             echo "  HostName ${{ secrets.SSH_HOST }}"
