@@ -83,6 +83,24 @@ jobs:
             tar -xzf - -C build.new
             rm -rf build && mv build.new/build build && rmdir build.new"
 
+      # Without APP_ENV=production every page is noindex and robots.txt blocks search engines.
+      - name: Set production values in the server's .env
+        run: |
+          ssh server "APP_DIR=$APP_DIR bash -s" <<'EOS'
+          set -e
+          cd ~/"$APP_DIR"
+          [ -f .env ] || { echo "No .env on the server"; exit 1; }
+          [ -z "$(tail -c1 .env)" ] || echo >> .env
+          for pair in APP_ENV=production APP_DEBUG=false APP_URL=https://sanovexbio.com SITE_URL=https://sanovexbio.com; do
+            key="$(echo "$pair" | cut -d= -f1)"
+            if grep -q "^$key=" .env; then
+              sed -i --follow-symlinks "s|^$key=.*|$pair|" .env
+            else
+              echo "$pair" >> .env
+            fi
+          done
+          EOS
+
       - name: Cache and go live
         run: |
           ssh server "set -e

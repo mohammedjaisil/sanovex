@@ -54,6 +54,16 @@ class SiteTest extends TestCase
         $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /');
     }
 
+    public function test_production_allows_indexing(): void
+    {
+        $this->withoutVite();
+        $this->app['env'] = 'production';
+
+        $this->get('/robots.txt')->assertOk()->assertSee('Allow: /')->assertDontSee("Disallow: /\n", false);
+        $this->get('/')->assertOk()->assertSee('content="index, follow', false)->assertDontSee('noindex', false);
+        $this->get('/products/not-a-segment')->assertNotFound()->assertSee('noindex', false);
+    }
+
     public function test_enquiry_is_stored_and_emailed(): void
     {
         Mail::fake();
